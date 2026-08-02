@@ -30,10 +30,15 @@ Demonstrate a pattern where:
 - Conversation persistence is an app-level concern and can be routed to your own store.
 - Explicit read-only guardrails on BYOD access prevent accidental writes.
 
-## Included demo
+## Included demos
 
-- Script: `/home/runner/work/sprint-dashboard/sprint-dashboard/spikes/byod_conversation_isolation_demo.py`
-- The script simulates:
+- Prompt-agent demo: `/home/runner/work/sprint-dashboard/sprint-dashboard/spikes/prompt_agent_byod_conversation_isolation_demo.py`
+  - Builds a Foundry-style prompt agent definition.
+  - Uses prompt-agent execution (simulated runtime) for answer generation.
+  - Persists chat turns only in conversation store.
+  - Blocks writes to BYOD store.
+- Basic isolation demo: `/home/runner/work/sprint-dashboard/sprint-dashboard/spikes/byod_conversation_isolation_demo.py`
+  - The script simulates:
   - BYOD container as read-only.
   - Conversation container as write-enabled.
   - Retrieval reads from BYOD.
@@ -43,7 +48,15 @@ Demonstrate a pattern where:
 ## How to run the demo
 
 ```bash
-python /home/runner/work/sprint-dashboard/sprint-dashboard/spikes/byod_conversation_isolation_demo.py
+python /home/runner/work/sprint-dashboard/sprint-dashboard/spikes/prompt_agent_byod_conversation_isolation_demo.py
+```
+
+Optional (environment validation for live Foundry wiring):
+
+```bash
+AZURE_FOUNDRY_PROJECT_ENDPOINT=<endpoint> \
+AZURE_PROMPT_AGENT_NAME=<agent-name> \
+python /home/runner/work/sprint-dashboard/sprint-dashboard/spikes/prompt_agent_byod_conversation_isolation_demo.py --live-foundry
 ```
 
 Expected output:
